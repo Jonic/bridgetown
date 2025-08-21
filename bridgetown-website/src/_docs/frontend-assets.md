@@ -27,7 +27,7 @@ The starting place for JavaScript code lives at `./frontend/javascript/index.js`
 
 JS files placed anywhere inside `src/_components` are automatically imported and bundled as well.
 
-Because Bridgetown utilizes standard ES bundler functionality, you can trick out your JavaScript setup with additional language enhancements and libraries like Ruby2JS, Lit, Turbo, Shoelace, and many others. And for automated installation of the aforementioned libraries in particular, check out our [Bundled Configurations](/docs/bundled-configurations).
+Because Bridgetown utilizes standard ES bundler functionality, you can trick out your JavaScript setup with additional language enhancements and libraries like Ruby2JS, Lit, Turbo, Web Awesome, and many others. And for automated installation of the aforementioned libraries in particular, check out our [Bundled Configurations](/docs/bundled-configurations).
 
 {%@ Note do %}
   #### What about TypeScript?
@@ -280,4 +280,3 @@ You can learn more about [dynamic imports on MDN](https://developer.mozilla.org/
 ### Islands Architecture
 
 Starting in Bridgetown 1.3, there's an additional "convention over configuration" option for spreading JavaScript modules across various pages and keeping most code out of the main bundle. [Check out our dedicated Islands documentation](/docs/islands) for how to set this up.
-
