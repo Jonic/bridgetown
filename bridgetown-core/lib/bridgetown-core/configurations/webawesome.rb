@@ -24,22 +24,13 @@ end
 
 say 'Adding Web Awesome to "frontend/javascript/index.js"...', :magenta
 
+copy_file in_templates_dir("webawesome.js"), "frontend/javascript/webawesome.js"
+
 javascript_import do
   <<~JS
 
-    // Example Web Awesome components. Mix 'n' match however you like!
-    //
-    // Web Awesome does not a provide a single import with all Web Awesome components.
-    // Instead, you must "cherry pick" the components you want to use.
-    //
-    // See https://webawesome.com/docs/components/ for more
-    import "@awesome.me/webawesome/dist/components/button/button.js"
-    import "@awesome.me/webawesome/dist/components/icon/icon.js"
-    import "@awesome.me/webawesome/dist/components/spinner/spinner.js"
-
-    // Use the public icons folder:
-    import { setBasePath } from "@awesome.me/webawesome/dist/webawesome.js"
-    setBasePath("/webawesome-assets")
+    // Web Awesome configuration and components
+    import "./webawesome"
   JS
 end
 
@@ -47,7 +38,7 @@ say "Updating frontend build commands...", :magenta
 
 insert_into_file "package.json", before: '    "esbuild": "node' do
   <<-JS
-  "webawesome:copy-assets": "mkdir -p src/webawesome-assets && cp -r node_modules/@awesome.me/webawesome/dist src/webawesome-assets",
+  "webawesome:copy-assets": "mkdir -p src/webawesome-assets && cp -r node_modules/@awesome.me/webawesome/dist/assets src/webawesome-assets",
   JS
 end
 
